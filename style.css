@@ -673,6 +673,20 @@ h2,
     padding: 25px;
     border: 1px solid #e7ded2;
     background: var(--paper);
+    animation: review-card-enter 420ms ease both;
+    animation-delay: var(--review-delay, 0ms);
+}
+
+@keyframes review-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .review-stars {

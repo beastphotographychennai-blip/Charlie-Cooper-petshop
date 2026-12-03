@@ -180,9 +180,10 @@ const renderReviews = (reviews) => {
 
     reviewsList.replaceChildren();
 
-    for (const review of reviews) {
+    for (const [index, review] of reviews.entries()) {
         const card = document.createElement("article");
         card.className = "review-card";
+        card.style.setProperty("--review-delay", `${Math.min(index, 5) * 70}ms`);
         card.setAttribute("role", "listitem");
 
         const stars = document.createElement("p");
