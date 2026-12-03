@@ -135,3 +135,130 @@ if (bookingForm instanceof HTMLFormElement && bookingStatus && bookingDate insta
         openEmailDraft(bookingStatus, subject, body, "Opening your email app with the booking request. Please send it; the shop will confirm the slot.");
     });
 }
+
+const reviewForm = document.querySelector("#reviewForm");
+const reviewFormStatus = document.querySelector("#reviewFormStatus");
+const reviewsList = document.querySelector("#reviewsList");
+const reviewsEmpty = document.querySelector("#reviewsEmpty");
+const reviewsStatus = document.querySelector("#reviewsStatus");
+const reviewStorageKey = "charlie-cooper-reviews";
+
+const isStoredReview = (review) => {
+    if (typeof review !== "object" || review === null) {
+        return false;
+    }
+
+    const date = new Date(review.createdAt);
+    return typeof review.name === "string"
+        && review.name.trim().length > 0
+        && Number.isInteger(review.rating)
+        && review.rating >= 1
+        && review.rating <= 5
+        && typeof review.text === "string"
+        && review.text.trim().length > 0
+        && Number.isFinite(date.getTime());
+};
+
+const loadStoredReviews = () => {
+    const storedReviews = window.localStorage.getItem(reviewStorageKey);
+    if (storedReviews === null) {
+        return [];
+    }
+
+    const reviews = JSON.parse(storedReviews);
+    if (!Array.isArray(reviews) || reviews.some((review) => !isStoredReview(review))) {
+        throw new Error("Saved review data is invalid.");
+    }
+
+    return reviews;
+};
+
+const renderReviews = (reviews) => {
+    if (!(reviewsList instanceof HTMLElement) || !(reviewsEmpty instanceof HTMLElement)) {
+        return;
+    }
+
+    reviewsList.replaceChildren();
+
+    for (const review of reviews) {
+        const card = document.createElement("article");
+        card.className = "review-card";
+        card.setAttribute("role", "listitem");
+
+        const stars = document.createElement("p");
+        stars.className = "review-stars";
+        stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+        stars.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+
+        const text = document.createElement("p");
+        text.className = "review-text";
+        text.textContent = review.text;
+
+        const author = document.createElement("p");
+        author.className = "review-author";
+        author.textContent = review.name;
+
+        const date = document.createElement("p");
+        date.className = "review-date";
+        date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(review.createdAt));
+
+        card.append(stars, text, author, date);
+        reviewsList.append(card);
+    }
+
+    reviewsEmpty.hidden = reviews.length > 0;
+};
+
+if (reviewForm instanceof HTMLFormElement
+    && reviewFormStatus instanceof HTMLElement
+    && reviewsList instanceof HTMLElement
+    && reviewsEmpty instanceof HTMLElement
+    && reviewsStatus instanceof HTMLElement) {
+    const showReviewsLoadError = (error) => {
+        console.error("Could not load customer reviews from this browser.", error);
+        reviewsStatus.textContent = "Saved reviews could not be loaded from this browser. Check browser storage settings and reload.";
+    };
+
+    try {
+        renderReviews(loadStoredReviews());
+    } catch (error) {
+        showReviewsLoadError(error);
+    }
+
+    reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!reviewForm.reportValidity()) {
+            return;
+        }
+
+        const formData = new FormData(reviewForm);
+        const name = String(formData.get("name") ?? "").trim();
+        const rating = Number(formData.get("rating"));
+        const text = String(formData.get("review") ?? "").trim();
+
+        if (!name || !text) {
+            reviewFormStatus.textContent = "Please enter your name and review.";
+            return;
+        }
+
+        const review = {
+            name,
+            rating,
+            text,
+            createdAt: new Date().toISOString(),
+        };
+
+        try {
+            const updatedReviews = [review, ...loadStoredReviews()];
+            window.localStorage.setItem(reviewStorageKey, JSON.stringify(updatedReviews));
+            renderReviews(updatedReviews);
+            reviewForm.reset();
+            reviewFormStatus.textContent = "Thank you! Your review is now visible in this browser.";
+            reviewsStatus.textContent = "";
+        } catch (error) {
+            console.error("Could not save customer review in this browser.", error);
+            reviewFormStatus.textContent = "Your review could not be saved in this browser. Check browser storage settings and try again.";
+        }
+    });
+}
