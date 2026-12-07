@@ -54,6 +54,7 @@ if (contactForm instanceof HTMLFormElement && formStatus) {
         const formData = new FormData(contactForm);
         const name = String(formData.get("name") ?? "").trim();
         const email = String(formData.get("email") ?? "").trim();
+        const phone = String(formData.get("phone") ?? "").trim();
         const service = String(formData.get("service") ?? "").trim();
         const message = String(formData.get("message") ?? "").trim();
         const subject = `Pet care enquiry: ${service}`;
@@ -62,6 +63,7 @@ if (contactForm instanceof HTMLFormElement && formStatus) {
             "",
             `My name is ${name}.`,
             `Email: ${email}`,
+            `Contact number: ${phone}`,
             `Service: ${service}`,
             "",
             message,
@@ -113,6 +115,7 @@ if (bookingForm instanceof HTMLFormElement && bookingStatus && bookingDate insta
         const formData = new FormData(bookingForm);
         const name = String(formData.get("name") ?? "").trim();
         const email = String(formData.get("email") ?? "").trim();
+        const phone = String(formData.get("phone") ?? "").trim();
         const petName = String(formData.get("petName") ?? "").trim();
         const service = String(formData.get("service") ?? "").trim();
         const date = String(formData.get("date") ?? "").trim();
@@ -125,6 +128,7 @@ if (bookingForm instanceof HTMLFormElement && bookingStatus && bookingDate insta
             "I would like to request this booking:",
             `Name: ${name}`,
             `Email: ${email}`,
+            `Contact number: ${phone}`,
             `Pet: ${petName}`,
             `Service: ${service}`,
             `Preferred date: ${date}`,
