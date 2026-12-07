@@ -1009,6 +1009,63 @@ h2,
     color: #f0bc98;
 }
 
+.whatsapp-chat {
+    position: fixed;
+    z-index: 30;
+    right: 22px;
+    bottom: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 60px;
+    padding: 7px 17px 7px 7px;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(43 39 31 / 20%);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.whatsapp-chat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgb(43 39 31 / 26%);
+}
+
+.whatsapp-chat-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+}
+
+.whatsapp-chat-icon svg {
+    width: 29px;
+    height: 29px;
+    fill: currentColor;
+}
+
+.whatsapp-chat-copy {
+    display: flex;
+    min-width: 94px;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.whatsapp-chat-copy strong {
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.whatsapp-chat-copy small {
+    margin-top: 4px;
+    color: #777c70;
+    font-size: 10px;
+}
+
 .food-hero {
     padding-block: 52px 64px;
     background: linear-gradient(135deg, var(--cream), #f1eee6);
@@ -1333,6 +1390,19 @@ h2,
 @media (max-width: 440px) {
     .container {
         width: calc(100% - 30px);
+    }
+
+    .whatsapp-chat {
+        right: 14px;
+        bottom: 14px;
+        min-height: 56px;
+        padding: 5px 14px 5px 5px;
+    }
+
+    .whatsapp-chat-icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
     }
 
     .hero h1 {
